@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7f6">
+    <meta name="description" content="Review supplier invoices with transparent checks and duplicate warnings.">
+    <title>Ledgerly — Invoice review</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#" aria-label="Ledgerly home">
+          <span class="brand-mark"><span></span><span></span><span></span></span>
+          <span>ledgerly<span class="brand-period">.</span></span>
+        </a>
+        <div class="workspace-label">WORKSPACE</div>
+        <button class="workspace-switch"><span class="council-mark">C</span><span><strong>City Council</strong><small>Finance department</small></span><span class="chevron">⌄</span></button>
+        <nav class="navigation" aria-label="Main navigation">
+          <div class="nav-caption">WORKSPACE</div>
+          <button class="nav-item"><span class="nav-icon">▦</span>Overview</button>
+          <button class="nav-item active"><span class="nav-icon">▤</span>Invoice review<span class="nav-count" id="nav-count">3</span></button>
+          <button class="nav-item"><span class="nav-icon">◷</span>Payment history</button>
+          <button class="nav-item"><span class="nav-icon">⌑</span>Suppliers</button>
+          <div class="nav-caption nav-caption-spaced">MANAGE</div>
+          <button class="nav-item"><span class="nav-icon">⚙</span>Settings</button>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="help-card"><span class="help-spark">✳</span><strong>Need a hand?</strong><p>Our help center has tips for reviewing invoices.</p><button id="help-button">Visit help center <span>↗</span></button></div>
+          <button class="profile-button"><span class="avatar">AM</span><span><strong>Alex Morgan</strong><small>Accounts clerk</small></span><span class="more">···</span></button>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="breadcrumbs">Finance <span>/</span> <strong>Invoice review</strong></div>
+          <div class="topbar-actions"><span class="topbar-date" id="current-date"></span><button class="icon-button" aria-label="Notifications">♧<i></i></button><span class="top-avatar">AM</span></div>
+        </header>
+        <section class="page-heading">
+          <div><p class="eyebrow">ACCOUNTS PAYABLE</p><h1>Invoice review</h1><p class="page-subtitle">A second pair of eyes for every invoice.</p></div>
+          <button class="primary-button" id="upload-trigger"><span>＋</span> Upload invoice</button>
+          <input id="file-input" type="file" accept=".pdf,image/png,image/jpeg,image/webp" hidden>
+        </section>
+
+        <section class="metrics" aria-label="Invoice overview">
+          <article class="metric-card"><div class="metric-label">Needs your attention <span class="metric-icon amber">!</span></div><div class="metric-bottom"><strong id="metric-review">3</strong><span class="metric-note">in your review queue</span></div></article>
+          <article class="metric-card"><div class="metric-label">Ready to approve <span class="metric-icon green">✓</span></div><div class="metric-bottom"><strong id="metric-ready">12</strong><span class="metric-note">all checks passed</span></div></article>
+          <article class="metric-card"><div class="metric-label">Potential duplicates <span class="metric-icon red">↗</span></div><div class="metric-bottom"><strong id="metric-duplicates">2</strong><span class="metric-note">caught this month</span></div></article>
+          <article class="metric-card"><div class="metric-label">Total awaiting review <span class="metric-icon blue">£</span></div><div class="metric-bottom"><strong id="metric-total">£8,510</strong><span class="metric-note">across 3 invoices</span></div></article>
+        </section>
+
+        <section class="review-layout">
+          <div class="queue-column">
+            <div class="section-title-row"><div><h2>Review queue <span id="queue-total" class="count-pill">5</span></h2><p>Invoices that need a closer look</p></div><button class="filter-button">All invoices <span>⌄</span></button></div>
+            <div class="queue-list" id="queue-list" aria-label="Invoices in review queue"></div>
+            <button class="text-button" id="show-all">View all invoices <span>→</span></button>
+            <div class="tip-card"><div class="tip-icon">✳</div><div><strong>Good to know</strong><p>Checks are guidance, not a substitute for your review. You can always edit a field or leave a note.</p></div></div>
+          </div>
+
+          <div class="review-column">
+            <div class="invoice-topline">
+              <div><div class="invoice-id" id="invoice-id">INV-2024-088</div><h2 id="invoice-title">Northstar Office Supplies</h2><p id="invoice-subtitle">Uploaded 18 Jun 2024 <span>·</span> PDF · 2 pages</p></div>
+              <button class="more-button" aria-label="More invoice options">···</button>
+            </div>
+            <div id="status-banner" class="status-banner"></div>
+
+            <div class="review-body">
+              <section class="document-section">
+                <div class="document-toolbar"><div><strong>Original document</strong><span class="page-counter" id="page-counter">Page 1 of 2</span></div><div class="document-tools"><button id="zoom-out" aria-label="Zoom out">−</button><span id="zoom-label">100%</span><button id="zoom-in" aria-label="Zoom in">＋</button><button id="download-button" aria-label="Download document">↓</button></div></div>
+                <div class="document-stage" id="document-stage"></div>
+                <div class="document-footer"><span><i class="green-dot"></i> Extraction complete</span><span id="confidence-summary">Overall confidence <strong>96%</strong></span></div>
+              </section>
+              <section class="details-section">
+                <div class="details-heading"><div><h3>Extracted details</h3><span>Review and edit fields if needed</span></div><button id="edit-toggle" class="edit-button">✎ <span>Edit</span></button></div>
+                <div id="confidence-note" class="confidence-note"></div>
+                <div class="field-grid" id="field-grid"></div>
+                <div class="line-items-heading"><h3>Line items <span id="line-count" class="count-pill">2</span></h3><button class="add-line-button" id="add-line">＋ Add line</button></div>
+                <div class="line-table-wrap"><table class="line-table"><thead><tr><th>Description</th><th>Qty</th><th>Unit price</th><th>Total</th><th></th></tr></thead><tbody id="line-items"></tbody></table></div>
+                <div class="totals-box" id="totals-box"></div>
+                <div class="checks-heading"><h3>Checks <span id="check-count" class="count-pill">0</span></h3><span>Updated just now</span></div>
+                <div class="checks-list" id="checks-list"></div>
+                <div class="review-actions" id="review-actions"></div>
+              </section>
+            </div>
+          </div>
+        </section>
+        <footer class="app-footer"><span>Ledgerly <span class="footer-dot">·</span> Invoice review</span><span>Review guidance only <span class="footer-dot">·</span> Always verify before payment</span></footer>
+      </main>
+    </div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js" defer></script>
+    <script src="./app.js" defer></script>
+  </body>
+</html>
